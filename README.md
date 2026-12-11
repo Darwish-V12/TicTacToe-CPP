@@ -32,7 +32,7 @@
 
 | # | Name | Role | Worked On |
 | :-: | :--- | :--- | :--- |
-| 1 | **Mostafa Darwish** | Team Lead | Desktop GUI & Game Engine |
+| 1 | **Mustafa Darwish** | Team Lead | Desktop GUI & Game Engine |
 | 2 | Mohamed Hamada | Team Member | Testing, UML & Documentation |
 | 3 | Abdullah El-Far | Team Member | Board, Rules & Exceptions |
 | 4 | Esraa Masoud | Team Member | Players & Easy/Medium AI |
