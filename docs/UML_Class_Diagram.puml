@@ -1,0 +1,133 @@
+@startuml TicTacToe_Class_Diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+
+class Board {
+  - grid_ : char[3][3]
+  + {static} SIZE : int = 3
+  + {static} EMPTY : char = ' '
+  + Board()
+  + placeMark(cellNumber: int, mark: char) : void
+  + clearCell(cellNumber: int) : void
+  + reset() : void
+  + isValidMove(cellNumber: int) : bool
+  + getAvailableMoves() : vector<int>
+  + checkWin(mark: char) : bool
+  + getWinner() : char
+  + getWinningLine() : array<int, 3>
+  + isDraw() : bool
+  + isGameOver() : bool
+  + display() : void
+}
+
+abstract class Player {
+  # name_ : string
+  # symbol_ : char
+  + Player(name: string, symbol: char)
+  + {abstract} chooseMove(board: const Board&) : int
+  + {abstract} getTypeDescription() : string
+  + getName() : string
+  + getSymbol() : char
+  + getOpponentSymbol() : char
+}
+
+class HumanPlayer {
+  + HumanPlayer(name: string, symbol: char)
+  + chooseMove(board: const Board&) : int
+  + getTypeDescription() : string
+}
+
+class ComputerPlayer {
+  - strategy_ : unique_ptr<Strategy>
+  + ComputerPlayer(name: string, symbol: char, strategy: unique_ptr<Strategy>)
+  + chooseMove(board: const Board&) : int
+  + setStrategy(strategy: unique_ptr<Strategy>) : void
+  + getDifficultyName() : string
+}
+
+interface Strategy <<interface>> {
+  + {abstract} selectMove(board: const Board&, aiSymbol: char, oppSymbol: char) : int
+  + {abstract} getName() : string
+}
+
+class RandomStrategy {
+  - rng_ : mt19937
+  + selectMove(...) : int
+  + getName() : string
+}
+
+class MediumStrategy {
+  - rng_ : mt19937
+  - findWinningMove(board: const Board&, symbol: char) : int
+  + selectMove(...) : int
+  + getName() : string
+}
+
+class MinimaxStrategy {
+  - minimax(board: Board&, depth: int, isMax: bool, alpha: int, beta: int) : int
+  + selectMove(...) : int
+  + getName() : string
+}
+
+class Game {
+  - board_ : Board
+  - players_ : unique_ptr<Player>[2]
+  - player1Wins_ : int
+  - player2Wins_ : int
+  - draws_ : int
+  + Game(p1: unique_ptr<Player>, p2: unique_ptr<Player>, startIdx: int)
+  + playRound() : void
+  + runSession() : void
+  + resetScores() : void
+  + displayScoreboard() : void
+}
+
+class TicTacToeGUI <<Win32 + GDI+>> {
+  - board_ : Board
+  - aiStrategy_ : unique_ptr<Strategy>
+  - mode_ : Mode
+  - difficulty_ : Difficulty
+  - darkMode_ : bool
+  - winningLine_ : array<int, 3>
+  + run() : int
+  - rebuildStrategy() : void
+  - handleCellClick(cell: int) : void
+  - executeComputerMove() : void
+  - render(g: Graphics&) : void
+}
+
+class ConsoleUI <<utility>> {
+  + {static} enableColors() : void
+  + {static} printHeader(title: string) : void
+  + {static} printError / printSuccess / printInfo(msg: string) : void
+  + {static} readIntInRange(prompt: string, min: int, max: int) : int
+}
+
+class GameException <<runtime_error>>
+class InvalidMoveException
+class InvalidConfigurationException
+class InputStreamClosedException
+
+Player <|-- HumanPlayer
+Player <|-- ComputerPlayer
+
+Strategy <|.. RandomStrategy
+Strategy <|.. MediumStrategy
+Strategy <|.. MinimaxStrategy
+
+ComputerPlayer o--> "1" Strategy : delegates to
+Game *--> "1" Board : owns
+Game *--> "2" Player : manages
+
+TicTacToeGUI *--> "1" Board : owns
+TicTacToeGUI o--> "1" Strategy : delegates AI
+
+Game ..> ConsoleUI : uses
+Board ..> ConsoleUI : colors
+HumanPlayer ..> ConsoleUI : input
+
+GameException <|-- InvalidMoveException
+GameException <|-- InvalidConfigurationException
+GameException <|-- InputStreamClosedException
+@enduml
