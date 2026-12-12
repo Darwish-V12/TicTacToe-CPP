@@ -36,7 +36,7 @@
 | 2 | Mohamed Hamada | Team Member | Testing, UML & Documentation |
 | 3 | Abdullah El-Far | Team Member | Board, Rules & Exceptions |
 | 4 | Esraa Masoud | Team Member | Players & Easy/Medium AI |
-| 5 | Esraa El-Sayed | Team Member | Minimax AI (Hard Level) |
+| 5 | Esraa El-Saeed  | Team Member | Minimax AI (Hard Level) |
 
 ---
 
